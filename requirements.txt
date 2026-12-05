@@ -1,0 +1,4 @@
+crewai
+crewai-tools
+langgraph
+langchain-ollama
