@@ -1,0 +1,43 @@
+RAW SOURCE NOTES - blog post research material
+Topic: 5 Docker Commands Every Developer Should Know
+Audience: developers who are new to Docker
+
+FACTS COLLECTED:
+- Docker runs apps in containers: isolated boxes that bundle the app
+  with everything it needs, so it runs the same on any machine.
+- An image is the read-only template; a container is a running
+  instance of an image. Analogy: image = class, container = object.
+
+COMMAND 1: docker run
+- Starts a new container from an image.
+- Example: docker run -d -p 8080:80 nginx
+- -d runs it detached (in the background).
+- -p 8080:80 maps port 8080 on your machine to port 80 in the container.
+- If the image is not on your machine, Docker downloads it first.
+
+COMMAND 2: docker ps
+- Lists the containers that are currently running.
+- docker ps -a also shows stopped containers.
+- Shows container id, image, status and mapped ports.
+
+COMMAND 3: docker build
+- Builds an image from a Dockerfile.
+- Example: docker build -t my-app:1.0 .
+- -t gives the image a name and a tag; the dot means "this folder".
+
+COMMAND 4: docker logs
+- Shows the output (logs) of a container.
+- Example: docker logs -f my-container
+- -f follows the log live, like tail -f. First thing to check when an
+  app inside a container crashes.
+
+COMMAND 5: docker compose up
+- Starts a whole multi-container app defined in a compose.yaml file.
+- Example: docker compose up -d
+- One command starts the web app, the database and the cache together.
+- docker compose down stops everything and removes the containers.
+
+STYLE NOTES FOR THE WRITER:
+- Friendly, practical tone. Short paragraphs.
+- One short section per command, each with the example in a code block.
+- End with a one-line encouragement for beginners.
